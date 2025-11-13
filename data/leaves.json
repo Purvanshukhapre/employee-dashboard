@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "type": "Sick Leave",
+    "start": "2025-10-20",
+    "end": "2025-10-20",
+    "status": "Approved",
+    "reason": "Medical appointment",
+    "appliedOn": "2025-10-18"
+  },
+  {
+    "id": 2,
+    "type": "Casual Leave",
+    "start": "2025-11-04",
+    "end": "2025-11-04",
+    "status": "Approved",
+    "reason": "Personal commitment",
+    "appliedOn": "2025-10-30"
+  },
+  {
+    "id": 3,
+    "type": "Earned Leave",
+    "start": "2025-12-15",
+    "end": "2025-12-19",
+    "status": "Pending",
+    "reason": "Vacation",
+    "appliedOn": "2025-11-01"
+  },
+  {
+    "id": 4,
+    "type": "Casual Leave",
+    "start": "2025-11-20",
+    "end": "2025-11-21",
+    "status": "Pending",
+    "reason": "Family event",
+    "appliedOn": "2025-11-10"
+  },
+  {
+    "id": 5,
+    "type": "Sick Leave",
+    "start": "2025-10-10",
+    "end": "2025-10-10",
+    "status": "Rejected",
+    "reason": "Flu",
+    "appliedOn": "2025-10-08"
+  }
+]

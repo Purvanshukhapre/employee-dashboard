@@ -1,0 +1,148 @@
+/* Team Directory & Reports Styles */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.team-card {
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid #e8eaed;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.team-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.team-card-header {
+  background: linear-gradient(135deg, rgba(26, 115, 232, 0.1), rgba(26, 115, 232, 0.05));
+  padding: var(--spacing-lg) var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-card-body {
+  padding: var(--spacing-md);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.team-card-body h6 {
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.role-text {
+  font-size: 13px;
+  color: var(--primary-blue);
+  margin: 4px 0;
+  font-weight: 500;
+}
+
+.dept-text {
+  font-size: 12px;
+  color: #9aa0a6;
+  margin: 0;
+  margin-bottom: var(--spacing-sm);
+}
+
+.dept-text i {
+  margin-right: 4px;
+}
+
+.team-card .btn {
+  margin-top: auto;
+}
+
+/* Team List */
+.team-list .list-group-item {
+  padding: var(--spacing-md);
+  border: 1px solid #e8eaed;
+  margin-bottom: 8px;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.2s ease;
+}
+
+.team-list .list-group-item:hover {
+  background-color: var(--neutral-gray);
+  transform: translateX(4px);
+}
+
+/* Employee Details */
+.employee-details {
+  background-color: var(--off-white);
+  border-radius: var(--border-radius-sm);
+  padding: var(--spacing-md);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #e8eaed;
+  font-size: 13px;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  color: #9aa0a6;
+  font-weight: 500;
+}
+
+.detail-value {
+  color: var(--deep-gray);
+  font-weight: 600;
+}
+
+/* Charts */
+.chart-container {
+  position: relative;
+  height: 300px;
+  margin-bottom: var(--spacing-lg);
+}
+
+canvas {
+  max-height: 100% !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .team-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+  }
+
+  .team-card-header {
+    padding: var(--spacing-md);
+  }
+
+  .team-list .list-group-item {
+    flex-wrap: wrap;
+  }
+
+  .team-list .list-group-item .text-end {
+    margin-top: var(--spacing-xs);
+    text-align: left !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}

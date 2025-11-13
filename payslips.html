@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payslips - Employee Self-Service Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/utilities.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+</head>
+<body class="portal-page">
+    <!-- ... sidebar and topbar ... -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-mini"><i class="bi bi-building"></i></div>
+            <div class="logo-text"><h2>ESS Portal</h2></div>
+            <button id="sidebarToggleDesktop" class="btn-sidebar-collapse" title="Collapse sidebar">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="home.html" class="nav-item"><i class="bi bi-house-door"></i><span class="nav-label">Home</span></a>
+            <a href="profile.html" class="nav-item"><i class="bi bi-person"></i><span class="nav-label">Profile</span></a>
+            <a href="attendance.html" class="nav-item"><i class="bi bi-calendar-check"></i><span class="nav-label">Attendance</span></a>
+            <a href="leave.html" class="nav-item"><i class="bi bi-calendar-x"></i><span class="nav-label">Leave</span></a>
+            <a href="payslips.html" class="nav-item active"><i class="bi bi-file-earmark-pdf"></i><span class="nav-label">Payslips</span></a>
+            <a href="announcements.html" class="nav-item"><i class="bi bi-megaphone"></i><span class="nav-label">Announcements</span></a>
+            <a href="team.html" class="nav-item"><i class="bi bi-people"></i><span class="nav-label">Team</span></a>
+            <a href="reports.html" class="nav-item"><i class="bi bi-bar-chart"></i><span class="nav-label">Reports</span></a>
+            <a href="settings.html" class="nav-item"><i class="bi bi-gear"></i><span class="nav-label">Settings</span></a>
+        </nav>
+        <div class="sidebar-footer"><hr><a href="#" class="nav-item" data-logout><i class="bi bi-box-arrow-right"></i><span class="nav-label">Logout</span></a></div>
+    </aside>
+
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-wrapper">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="sidebarToggle" class="btn btn-icon d-lg-none" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+                <div class="search-box"><i class="bi bi-search"></i><input type="text" placeholder="Search..."></div>
+            </div>
+            <div class="topbar-right">
+                <div class="notification-badge">
+                    <button class="btn btn-icon" id="notificationBell"><i class="bi bi-bell"></i><span class="badge-notification">0</span></button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="dropdown-header"><h5>Notifications</h5></div>
+                        <div class="notification-list"><div class="notification-item"><p class="notification-title">No new notifications</p></div></div>
+                    </div>
+                </div>
+                <div class="profile-menu">
+                    <button class="btn btn-profile" id="profileBtn"><div class="avatar avatar-sm"><span id="userInitials" class="avatar-text">AS</span></div><span class="profile-name d-none d-sm-inline">Aisha</span><i class="bi bi-chevron-down"></i></button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="profile.html" class="dropdown-item"><i class="bi bi-person"></i> My Profile</a>
+                        <a href="settings.html" class="dropdown-item"><i class="bi bi-gear"></i> Settings</a>
+                        <hr>
+                        <a href="#" class="dropdown-item" data-logout><i class="bi bi-box-arrow-right"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="container-fluid">
+                <!-- Page Header -->
+                <div class="page-header mb-4">
+                    <h1>Payslips & Documents</h1>
+                    <p class="text-muted">Access your payslips, documents, and company policies</p>
+                </div>
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-4" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="payslips-tab" data-bs-toggle="tab" data-bs-target="#payslips" type="button" role="tab">
+                            <i class="bi bi-file-earmark-pdf"></i> Payslips
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="documents-tab" data-bs-toggle="tab" data-bs-target="#documents" type="button" role="tab">
+                            <i class="bi bi-file-earmark"></i> Documents
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="policies-tab" data-bs-toggle="tab" data-bs-target="#policies" type="button" role="tab">
+                            <i class="bi bi-book"></i> Policies
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- Payslips Tab -->
+                    <div class="tab-pane fade show active" id="payslips" role="tabpanel">
+                        <div class="row">
+                            <div class="col-lg-3 mb-3 d-lg-none">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6 class="mb-3">Filter</h6>
+                                        <select class="form-select form-select-sm" id="yearFilter">
+                                            <option value="2025">2025</option>
+                                            <option value="2024">2024</option>
+                                            <option value="2023">2023</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="card sticky-top">
+                                    <div class="card-body">
+                                        <h6 class="mb-3 d-none d-lg-block">Filter</h6>
+                                        <select class="form-select form-select-sm d-none d-lg-block" id="yearFilter2">
+                                            <option value="2025">2025</option>
+                                            <option value="2024">2024</option>
+                                            <option value="2023">2023</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-9">
+                                <div id="payslipsList"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Documents Tab -->
+                    <div class="tab-pane fade" id="documents" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="m-0">Upload Document</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="upload-area" id="uploadArea">
+                                    <i class="bi bi-cloud-upload"></i>
+                                    <p>Drag and drop your documents here or click to browse</p>
+                                    <input type="file" id="fileInput" hidden multiple accept=".pdf,.doc,.docx,.xls,.xlsx">
+                                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="document.getElementById('fileInput').click()">
+                                        Select Files
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5 class="m-0">My Documents</h5>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Document Name</th>
+                                                <th>Type</th>
+                                                <th>Upload Date</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><i class="bi bi-file-pdf"></i> Certificate.pdf</td>
+                                                <td>PDF</td>
+                                                <td>Nov 5, 2025</td>
+                                                <td><a href="#" class="btn btn-sm btn-outline-primary"><i class="bi bi-download"></i> Download</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td><i class="bi bi-file-word"></i> Resume.docx</td>
+                                                <td>DOCX</td>
+                                                <td>Oct 20, 2025</td>
+                                                <td><a href="#" class="btn btn-sm btn-outline-primary"><i class="bi bi-download"></i> Download</a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Policies Tab -->
+                    <div class="tab-pane fade" id="policies" role="tabpanel">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-start gap-3">
+                                            <div class="policy-icon">
+                                                <i class="bi bi-shield-check"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Code of Conduct</h6>
+                                                <p class="text-muted small">Guidelines for professional behavior and ethics</p>
+                                                <a href="#" class="btn btn-sm btn-primary">View Policy</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-start gap-3">
+                                            <div class="policy-icon">
+                                                <i class="bi bi-briefcase"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Leave & Attendance Policy</h6>
+                                                <p class="text-muted small">Rules and regulations for leave requests</p>
+                                                <a href="#" class="btn btn-sm btn-primary">View Policy</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-start gap-3">
+                                            <div class="policy-icon">
+                                                <i class="bi bi-lock"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Data Privacy & Security</h6>
+                                                <p class="text-muted small">Information about data protection</p>
+                                                <a href="#" class="btn btn-sm btn-primary">View Policy</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-start gap-3">
+                                            <div class="policy-icon">
+                                                <i class="bi bi-chat-dots"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Communication Policy</h6>
+                                                <p class="text-muted small">Guidelines for workplace communication</p>
+                                                <a href="#" class="btn btn-sm btn-primary">View Policy</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Payslip Modal -->
+    <div class="modal fade" id="payslipModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Payslip - <span id="payslipMonth"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="payslip-content" id="payslipContent">
+                        <!-- Payslip content will be inserted here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="#" class="btn btn-primary" id="downloadBtn">
+                        <i class="bi bi-download"></i> Download PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/api-mock.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            loadPayslips();
+        });
+
+        async function loadPayslips() {
+            try {
+                const payslips = await api.fetchPayslips();
+                populatePayslipsList(payslips);
+            } catch (error) {
+                console.error('Error loading payslips:', error);
+            }
+        }
+
+        function populatePayslipsList(payslips) {
+            const container = document.getElementById('payslipsList');
+            container.innerHTML = '';
+
+            payslips.forEach(slip => {
+                const card = document.createElement('div');
+                card.className = 'card mb-3';
+                card.innerHTML = `
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <h6 class="mb-1"><i class="bi bi-file-earmark-pdf"></i> ${slip.month}</h6>
+                                <p class="text-muted small mb-0">Generated on ${slip.date}</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-primary" onclick="viewPayslip('${slip.month}', ${slip.ctc})">
+                                    <i class="bi bi-eye"></i> View
+                                </button>
+                                <a href="#" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-download"></i> Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function viewPayslip(month, ctc) {
+            document.getElementById('payslipMonth').textContent = month;
+            
+            // Generate payslip content
+            const payslipContent = `
+                <div class="payslip-document">
+                    <div class="payslip-header">
+                        <h4>Payslip</h4>
+                        <p>${month}</p>
+                    </div>
+
+                    <div class="payslip-section">
+                        <h6>Employee Information</h6>
+                        <div class="payslip-row">
+                            <span>Employee Name:</span>
+                            <span>Aisha Sharma</span>
+                        </div>
+                        <div class="payslip-row">
+                            <span>Employee ID:</span>
+                            <span>101</span>
+                        </div>
+                        <div class="payslip-row">
+                            <span>Department:</span>
+                            <span>Engineering</span>
+                        </div>
+                    </div>
+
+                    <div class="payslip-section">
+                        <h6>Earnings</h6>
+                        <div class="payslip-row">
+                            <span>Basic Salary:</span>
+                            <span>$${(ctc * 0.4).toFixed(2)}</span>
+                        </div>
+                        <div class="payslip-row">
+                            <span>HRA:</span>
+                            <span>$${(ctc * 0.15).toFixed(2)}</span>
+                        </div>
+                        <div class="payslip-row">
+                            <span>Dearness Allowance:</span>
+                            <span>$${(ctc * 0.1).toFixed(2)}</span>
+                        </div>
+                        <div class="payslip-row">
+                            <span>Other Allowances:</span>
+                            <span>$${(ctc * 0.05).toFixed(2)}</span>
+                        </div>
+                        <div class="payslip-row total">
+                            <span><strong>Gross Earnings:</strong></span>
+                            <span><strong>$${ctc.toFixed(2)}</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="payslip-section">
+                        <h6>Deductions</h6>
+                        <div class="payslip-row">
+                            <span>Income Tax:</span>
+                            <span>$${(ctc * 0.12).toFixed(2)}</span>
+                        </div>
+                        <div class="payslip-row">
+                            <span>Provident Fund:</span>
+                            <span>$${(ctc * 0.08).toFixed(2)}</span>
+                        </div>
+                        <div class="payslip-row">
+                            <span>ESI:</span>
+                            <span>$${(ctc * 0.03).toFixed(2)}</span>
+                        </div>
+                        <div class="payslip-row total">
+                            <span><strong>Total Deductions:</strong></span>
+                            <span><strong>$${(ctc * 0.23).toFixed(2)}</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="payslip-section">
+                        <div class="payslip-row final">
+                            <span><strong>Net Salary:</strong></span>
+                            <span><strong>$${(ctc * 0.77).toFixed(2)}</strong></span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('payslipContent').innerHTML = payslipContent;
+            const modal = new bootstrap.Modal(document.getElementById('payslipModal'));
+            modal.show();
+        }
+
+        // File upload
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        if (uploadArea) {
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.backgroundColor = '#f0f0f0';
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.backgroundColor = 'transparent';
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.backgroundColor = 'transparent';
+                ToastService.show('File uploaded successfully!', 'success');
+            });
+        }
+    </script>
+</body>
+</html>

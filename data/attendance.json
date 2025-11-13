@@ -1,0 +1,71 @@
+[
+  {
+    "date": "2025-11-01",
+    "day": "Saturday",
+    "check_in": "09:07",
+    "check_out": "18:05",
+    "hours": 8.97,
+    "status": "Present"
+  },
+  { "date": "2025-11-02", "day": "Sunday", "check_in": null, "check_out": null, "hours": 0, "status": "Weekend" },
+  {
+    "date": "2025-11-03",
+    "day": "Monday",
+    "check_in": "08:55",
+    "check_out": "17:30",
+    "hours": 8.58,
+    "status": "Present"
+  },
+  { "date": "2025-11-04", "day": "Tuesday", "check_in": null, "check_out": null, "hours": 0, "status": "Sick Leave" },
+  {
+    "date": "2025-11-05",
+    "day": "Wednesday",
+    "check_in": "09:15",
+    "check_out": "14:00",
+    "hours": 4.75,
+    "status": "Half Day"
+  },
+  {
+    "date": "2025-11-06",
+    "day": "Thursday",
+    "check_in": "09:00",
+    "check_out": "18:15",
+    "hours": 9.25,
+    "status": "Present"
+  },
+  {
+    "date": "2025-11-07",
+    "day": "Friday",
+    "check_in": "08:50",
+    "check_out": "17:45",
+    "hours": 8.92,
+    "status": "Present"
+  },
+  { "date": "2025-11-08", "day": "Saturday", "check_in": null, "check_out": null, "hours": 0, "status": "Weekend" },
+  { "date": "2025-11-09", "day": "Sunday", "check_in": null, "check_out": null, "hours": 0, "status": "Weekend" },
+  {
+    "date": "2025-11-10",
+    "day": "Monday",
+    "check_in": "09:10",
+    "check_out": "18:00",
+    "hours": 8.83,
+    "status": "Present"
+  },
+  {
+    "date": "2025-11-11",
+    "day": "Tuesday",
+    "check_in": "09:00",
+    "check_out": "18:30",
+    "hours": 9.5,
+    "status": "Present"
+  },
+  {
+    "date": "2025-11-12",
+    "day": "Wednesday",
+    "check_in": "09:20",
+    "check_out": "17:50",
+    "hours": 8.5,
+    "status": "Present"
+  },
+  { "date": "2025-11-13", "day": "Thursday", "check_in": null, "check_out": null, "hours": 0, "status": "Holiday" }
+]

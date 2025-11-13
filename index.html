@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Self-Service Portal - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-placeholder">
+                    <i class="bi bi-building"></i>
+                </div>
+                <h1>Employee Self-Service</h1>
+                <p class="subtitle">Portal</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="name@company.com" required>
+                    <small class="form-text text-muted">We'll never share your email.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">
+                        Remember me on this device
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Sign In</button>
+
+                <div id="alertBox" class="alert d-none mt-3" role="alert"></div>
+            </form>
+
+            <div class="login-footer">
+                <p class="text-muted small">Demo Account: aisha.sharma@company.com / password123</p>
+            </div>
+        </div>
+
+        <div class="login-illustration d-none d-lg-flex">
+            <svg viewBox="0 0 400 500" class="illustration-svg">
+                <rect width="400" height="500" fill="#F8F9FA"/>
+                <circle cx="200" cy="150" r="80" fill="#1A73E8" opacity="0.1"/>
+                <circle cx="200" cy="150" r="60" fill="#1A73E8" opacity="0.15"/>
+                <path d="M 100 300 Q 200 250 300 300" stroke="#1A73E8" stroke-width="2" fill="none" opacity="0.3"/>
+            </svg>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email === 'aisha.sharma@company.com' && password === 'password123') {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                window.location.href = 'home.html';
+            } else {
+                showAlert('Invalid email or password. Try: aisha.sharma@company.com / password123', 'danger');
+            }
+        });
+
+        function showAlert(message, type) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.className = `alert alert-${type} d-block mt-3`;
+            alertBox.textContent = message;
+            alertBox.setAttribute('role', 'alert');
+        }
+    </script>
+</body>
+</html>

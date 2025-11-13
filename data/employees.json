@@ -1,0 +1,72 @@
+[
+  {
+    "id": 101,
+    "name": "Aisha Sharma",
+    "email": "aisha.sharma@company.com",
+    "role": "Senior Software Engineer",
+    "department": "Engineering",
+    "avatar": "/assets/images/avatar-aisha.png",
+    "phone": "+1 (555) 123-4567",
+    "manager": "Robert Chen"
+  },
+  {
+    "id": 102,
+    "name": "Robert Chen",
+    "email": "robert.chen@company.com",
+    "role": "Engineering Manager",
+    "department": "Engineering",
+    "avatar": "/assets/images/avatar-robert.png",
+    "phone": "+1 (555) 234-5678",
+    "manager": "Sarah Johnson"
+  },
+  {
+    "id": 103,
+    "name": "Sarah Johnson",
+    "email": "sarah.johnson@company.com",
+    "role": "VP Engineering",
+    "department": "Engineering",
+    "avatar": "/assets/images/avatar-sarah.png",
+    "phone": "+1 (555) 345-6789",
+    "manager": null
+  },
+  {
+    "id": 104,
+    "name": "Marcus Lee",
+    "email": "marcus.lee@company.com",
+    "role": "Product Manager",
+    "department": "Product",
+    "avatar": "/assets/images/avatar-marcus.png",
+    "phone": "+1 (555) 456-7890",
+    "manager": "Jennifer Smith"
+  },
+  {
+    "id": 105,
+    "name": "Jennifer Smith",
+    "email": "jennifer.smith@company.com",
+    "role": "Head of Product",
+    "department": "Product",
+    "avatar": "/assets/images/avatar-jennifer.png",
+    "phone": "+1 (555) 567-8901",
+    "manager": null
+  },
+  {
+    "id": 106,
+    "name": "Priya Patel",
+    "email": "priya.patel@company.com",
+    "role": "UX Designer",
+    "department": "Design",
+    "avatar": "/assets/images/avatar-priya.png",
+    "phone": "+1 (555) 678-9012",
+    "manager": "David Wilson"
+  },
+  {
+    "id": 107,
+    "name": "David Wilson",
+    "email": "david.wilson@company.com",
+    "role": "Design Lead",
+    "department": "Design",
+    "avatar": "/assets/images/avatar-david.png",
+    "phone": "+1 (555) 789-0123",
+    "manager": "Sarah Johnson"
+  }
+]

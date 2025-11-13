@@ -1,0 +1,13 @@
+{
+  "id": 101,
+  "name": "Aisha Sharma",
+  "email": "aisha.sharma@company.com",
+  "phone": "+1 (555) 123-4567",
+  "role": "employee",
+  "department": "Engineering",
+  "designation": "Senior Software Engineer",
+  "avatar": "/assets/images/avatar-aisha.png",
+  "joinDate": "2022-03-15",
+  "manager": "Robert Chen",
+  "location": "San Francisco, CA"
+}
